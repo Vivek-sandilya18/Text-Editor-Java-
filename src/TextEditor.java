@@ -37,7 +37,7 @@ public class TextEditor extends JFrame {
         topBanner.add(nameLabel);
         getContentPane().add(topBanner, BorderLayout.NORTH);
 
-        // ===================== Toolbar =====================
+        // Toolbar
         JPanel toolPanel = new JPanel();
         toolPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 5));
         toolPanel.setBackground(new Color(230, 230, 230));
@@ -68,7 +68,7 @@ public class TextEditor extends JFrame {
 
         getContentPane().add(toolPanel, BorderLayout.NORTH);
 
-        // ===================== Editor =====================
+        // Editor
         editorPane = new JTextPane();
         editorPane.setBackground(new Color(30, 30, 30));
         editorPane.setForeground(Color.WHITE);
@@ -87,7 +87,7 @@ public class TextEditor extends JFrame {
         centerPanel.add(wordCountLabel, BorderLayout.SOUTH);
         getContentPane().add(centerPanel, BorderLayout.CENTER);
 
-        // ===================== Document Listener =====================
+        //  Document Listener 
         editorPane.getDocument().addDocumentListener(new DocumentListener() {
             private void update() {
                 String text = editorPane.getText().trim();
@@ -99,7 +99,7 @@ public class TextEditor extends JFrame {
             public void changedUpdate(DocumentEvent e) { update(); }
         });
 
-        // ===================== Button Actions =====================
+        //  Button Actions 
         newBtn.addActionListener(e -> editorPane.setText(""));
         clearBtn.addActionListener(e -> editorPane.setText(""));
         saveBtn.addActionListener(e -> saveFile());
@@ -120,7 +120,7 @@ public class TextEditor extends JFrame {
         setVisible(true);
     }
 
-    // ===================== Helper Methods =====================
+    // Helper Methods 
     private JButton createButton(String text) {
         JButton btn = new JButton(text);
         btn.setFont(new Font("Segoe UI", Font.PLAIN, 14));
@@ -186,7 +186,7 @@ public class TextEditor extends JFrame {
         }
     }
 
-    // ===================== Main =====================
+    // Main
     public static void main(String[] args) {
         SwingUtilities.invokeLater(TextEditor::new);
     }
